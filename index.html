@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Digital | Ananda Andromeda Jaya — Calon Guru SD</title>
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F2942',
+                            light: '#1B3B5C',
+                            dark: '#0B1523',
+                            surface: '#122236'
+                        },
+                        teal: {
+                            DEFAULT: '#0D9488',
+                            light: '#2DD4BF',
+                            dark: '#0F766E'
+                        },
+                        amber: {
+                            DEFAULT: '#D97706',
+                            light: '#F59E0B',
+                            dark: '#B45309'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Variables, Animations & Print Stylesheet -->
+    <style>
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --text-primary: #0F2942;
+            --text-secondary: #475569;
+            --border-subtle: #E2E8F0;
+            --accent-teal: #0D9488;
+            --accent-amber: #D97706;
+        }
+
+        html.dark {
+            --bg-page: #0B1523;
+            --bg-surface: #122236;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --border-subtle: #1E334D;
+            --accent-teal: #2DD4BF;
+            --accent-amber: #F59E0B;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active Nav Link */
+        .nav-link.active {
+            color: var(--accent-teal);
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-teal);
+            border-radius: 999px;
+        }
+
+        /* Progress Bar Animation */
+        .progress-fill {
+            width: 0%;
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Modal Animation */
+        .modal-enter {
+            animation: modalFade 0.22s ease-out forwards;
+        }
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ==================== PRINT STYLESHEET (RINGKASAN PDF) ==================== */
+        @media print {
+            html, html.dark, body {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 9.5pt !important;
+            }
+            #scroll-progress, header, #mobile-drawer, #back-to-top, #work-modal, .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            section {
+                padding-top: 1.2rem !important;
+                padding-bottom: 1.2rem !important;
+                page-break-inside: avoid;
+                border-color: #CBD5E1 !important;
+            }
+            .card-surface {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
+                border: 1px solid #CBD5E1 !important;
+                box-shadow: none !important;
+            }
+            .accordion-content {
+                display: block !important;
+            }
+            .bib-item {
+                display: block !important;
+            }
+            .work-card {
+                display: flex !important;
+            }
+            .progress-fill {
+                width: var(--target-width) !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            a {
+                text-decoration: none !important;
+                color: #0F2942 !important;
+            }
+        }
+    </style>
+
+    <!-- Script Init Theme (Prevent Flash of Unstyled Theme) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="font-sans antialiased selection:bg-teal/20 selection:text-navy dark:selection:bg-teal-light/20 dark:selection:text-teal-light">
+
+    <!-- ==================== SCROLL PROGRESS BAR ==================== -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-teal via-amber to-navy dark:from-teal-light dark:via-amber-light dark:to-sky-400 z-50 transition-all duration-75" style="width: 0%;"></div>
+
+    <!-- ==================== HEADER KHUSUS CETAK PDF ==================== -->
+    <div class="print-only hidden border-b-2 border-navy pb-3 mb-5 px-2 pt-2">
+        <div class="flex justify-between items-end">
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-teal">Tugas Akhir (UAS Pilihan 4) · MKK702</p>
+                <h1 class="font-serif font-bold text-xl text-navy">Portofolio Digital Profesi Calon Guru SD</h1>
+                <p class="text-xs text-slate-600">Manajemen dan Profesi Pendidikan · Semester Ganjil 2026/2027 · Dosen Pengampu: Dr. Urip Tisngati, M.Pd.</p>
+            </div>
+            <div class="text-right text-xs text-slate-700">
+                <p class="font-bold text-navy">Ananda Andromeda Jaya</p>
+                <p>NIM: 2586206111 · Kelas 3/D</p>
+                <p>PGSD STKIP PGRI Pacitan</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-navy-dark/80 backdrop-blur-lg border-b border-slate-200/80 dark:border-slate-800/80 transition-colors no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-navy dark:bg-teal text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif font-bold text-navy dark:text-white text-sm sm:text-base tracking-tight">Portofolio Calon Guru</span>
+                        <span class="block text-[11px] font-semibold text-teal dark:text-teal-light tracking-wide">PGSD · STKIP PGRI Pacitan</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-slate-600 dark:text-slate-300">
+                    <a href="#beranda" class="nav-link hover:text-teal dark:hover:text-teal-light transition-colors py-1">Beranda</a>
+                    <a href="#refleksi" class="nav-link hover:text-teal dark:hover:text-teal-light transition-colors py-1">Refleksi</a>
+                    <a href="#karya" class="nav-link hover:text-teal dark:hover:text-teal-light transition-colors py-1">Karya</a>
+                    <a href="#kompetensi" class="nav-link hover:text-teal dark:hover:text-teal-light transition-colors py-1">Kompetensi</a>
+                    <a href="#roadmap" class="nav-link hover:text-teal dark:hover:text-teal-light transition-colors py-1">Roadmap</a>
+                    <a href="#pustaka" class="nav-link hover:text-teal dark:hover:text-teal-light transition-colors py-1">Pustaka</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="theme-toggle" aria-label="Ganti Mode Gelap atau Terang" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-surface transition-colors">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+                    </button>
+
+                    <!-- Print PDF Button -->
+                    <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy dark:bg-teal hover:bg-navy-light dark:hover:bg-teal-dark text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+                        Cetak / Simpan PDF
+                    </button>
+
+                    <!-- Mobile Hamburger -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-surface">
+                        <svg id="burger-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                        <svg id="burger-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-white dark:bg-navy-surface border-t border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+            <a href="#beranda" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-dark">Beranda</a>
+            <a href="#refleksi" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-dark">Refleksi Belajar</a>
+            <a href="#karya" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-dark">Karya Terbaik</a>
+            <a href="#kompetensi" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-dark">4 Kompetensi Guru</a>
+            <a href="#roadmap" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-dark">Roadmap Profesional</a>
+            <a href="#pustaka" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-dark">Daftar Pustaka & Orisinalitas</a>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-700">
+                <button onclick="window.print()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy dark:bg-teal text-white text-sm font-semibold">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+                    Cetak / Simpan Ringkasan PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. BERANDA: HERO BENTO GRID (PROFIL, STATISTIK & VISI-MISI) ==================== -->
+        <section id="beranda" class="py-10 sm:py-14 lg:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Bento Grid Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    
+                    <!-- KARTU 1: PROFIL UTAMA (8 Kolom) -->
+                    <div class="lg:col-span-8 card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+                        <!-- Aksen Gradien Halus -->
+                        <div class="absolute -top-24 -right-24 w-64 h-64 bg-teal/10 dark:bg-teal-light/10 rounded-full blur-3xl pointer-events-none"></div>
+                        
+                        <div class="relative flex flex-col sm:flex-row gap-6 items-start">
+                            <!-- Monogram Avatar AAJ -->
+                            <div class="shrink-0">
+                                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-navy via-navy-light to-teal p-[3px] shadow-md">
+                                    <div class="w-full h-full rounded-[13px] bg-navy dark:bg-navy-dark flex flex-col items-center justify-center text-white">
+                                        <span class="font-serif text-3xl sm:text-4xl font-bold tracking-wider text-amber-light">AAJ</span>
+                                        <span class="text-[9px] uppercase tracking-[0.2em] text-slate-300 mt-1 font-semibold">Calon Guru SD</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Identitas Akademik -->
+                            <div class="flex-1 space-y-3">
+                                <div class="inline-flex flex-wrap items-center gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-teal/10 dark:bg-teal-light/15 text-teal dark:text-teal-light text-[11px] font-bold tracking-wide">
+                                        UAS Pilihan 4 · MKK702 · Semester III (2 SKS)
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full bg-amber/10 dark:bg-amber-light/15 text-amber-dark dark:text-amber-light text-[11px] font-bold">
+                                        Ganjil 2026/2027
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy dark:text-white tracking-tight leading-tight">
+                                        Ananda Andromeda Jaya
+                                    </h1>
+                                    <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                                        <span>NIM: <strong class="text-navy dark:text-white">2586206111</strong></span>
+                                        <span class="text-slate-300 dark:text-slate-600">•</span>
+                                        <span>Kelas: <strong class="text-navy dark:text-white">3/D</strong></span>
+                                        <span class="text-slate-300 dark:text-slate-600">•</span>
+                                        <span>PGSD STKIP PGRI Pacitan</span>
+                                    </p>
+                                </div>
+
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                                    Mahasiswa Program Studi Pendidikan Guru Sekolah Dasar yang berorientasi pada <strong>manajemen kelas humanis</strong>, penguatan <strong>budaya literasi</strong>, fasilitasi <strong>pembelajaran mendalam & berdiferensiasi</strong>, serta keteladanan <strong>pendidikan karakter</strong> di lingkungan SD/MI.
+                                </p>
+
+                                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                                    <span>Mata Kuliah: <strong class="text-navy dark:text-slate-200">Manajemen dan Profesi Pendidikan</strong></span>
+                                    <span>Dosen Pengampu: <strong class="text-navy dark:text-slate-200">Dr. Urip Tisngati, M.Pd.</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARTU 2: STATISTIK PORTOFOLIO (4 Kolom) -->
+                    <div class="lg:col-span-4 grid grid-cols-2 gap-4">
+                        <a href="#refleksi" class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-teal dark:hover:border-teal-light transition-all group flex flex-col justify-between">
+                            <div class="w-9 h-9 rounded-xl bg-navy/5 dark:bg-white/5 text-navy dark:text-teal-light flex items-center justify-center group-hover:bg-teal group-hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                            </div>
+                            <div class="mt-4">
+                                <p class="font-serif text-3xl font-bold text-navy dark:text-white">5</p>
+                                <p class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-0.5">Materi (M1–M5)</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Refleksi 1 Semester</p>
+                            </div>
+                        </a>
+
+                        <a href="#karya" class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-teal dark:hover:border-teal-light transition-all group flex flex-col justify-between">
+                            <div class="w-9 h-9 rounded-xl bg-teal/10 dark:bg-teal-light/10 text-teal dark:text-teal-light flex items-center justify-center group-hover:bg-teal group-hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+                            </div>
+                            <div class="mt-4">
+                                <p class="font-serif text-3xl font-bold text-navy dark:text-white">3</p>
+                                <p class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-0.5">Karya Terbaik</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Bukti CPMK-1 & 2</p>
+                            </div>
+                        </a>
+
+                        <a href="#kompetensi" class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-amber dark:hover:border-amber-light transition-all group flex flex-col justify-between">
+                            <div class="w-9 h-9 rounded-xl bg-amber/10 dark:bg-amber-light/10 text-amber dark:text-amber-light flex items-center justify-center group-hover:bg-amber group-hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg>
+                            </div>
+                            <div class="mt-4">
+                                <p class="font-serif text-3xl font-bold text-navy dark:text-white">4</p>
+                                <p class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-0.5">Kompetensi Guru</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Radar Evaluasi Diri</p>
+                            </div>
+                        </a>
+
+                        <a href="#roadmap" class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-amber dark:hover:border-amber-light transition-all group flex flex-col justify-between">
+                            <div class="w-9 h-9 rounded-xl bg-navy/5 dark:bg-white/5 text-navy dark:text-amber-light flex items-center justify-center group-hover:bg-navy dark:group-hover:bg-amber group-hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+                            </div>
+                            <div class="mt-4">
+                                <p class="font-serif text-3xl font-bold text-navy dark:text-white">4</p>
+                                <p class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-0.5">Tahap Roadmap</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Menuju PPG & Abad 21</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- KARTU 3: VISI & 4 MISI KONKRET (12 Kolom Full Width Editorial) -->
+                    <div class="lg:col-span-12 card-surface bg-gradient-to-br from-navy via-navy-light to-navy-dark dark:from-navy-surface dark:via-[#152a42] dark:to-navy-dark text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-md border border-navy-light/40 dark:border-slate-800 relative overflow-hidden">
+                        <div class="absolute right-6 top-4 font-serif text-9xl text-amber-light/10 leading-none select-none pointer-events-none">“</div>
+                        
+                        <div class="relative max-w-4xl">
+                            <div class="inline-flex items-center gap-2 text-amber-light text-xs font-bold uppercase tracking-[0.18em] mb-3">
+                                <span class="w-6 h-[2px] bg-amber-light"></span>
+                                Visi Sebagai Calon Guru Sekolah Dasar
+                            </div>
+                            <blockquote class="font-serif italic text-xl sm:text-2xl lg:text-[26px] font-semibold leading-snug text-white">
+                                “Menjadi guru sekolah dasar yang profesional, beretika, dan kolaboratif dalam membangun ekosistem kelas yang inklusif, berbudaya literasi, serta menghadirkan pembelajaran mendalam yang memerdekakan potensi setiap anak.”
+                            </blockquote>
+                        </div>
+
+                        <!-- 4 Misi Konkret -->
+                        <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/15">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                                <span class="text-amber-light font-serif font-bold text-sm">Misi 01</span>
+                                <p class="text-xs sm:text-[13px] text-slate-100 mt-1.5 leading-relaxed">
+                                    Menerapkan manajemen kelas humanis dan pembiasaan positif berbasis <em>7 Kebiasaan Anak Hebat</em>.
+                                </p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                                <span class="text-amber-light font-serif font-bold text-sm">Misi 02</span>
+                                <p class="text-xs sm:text-[13px] text-slate-100 mt-1.5 leading-relaxed">
+                                    Merancang pembelajaran mendalam (<em>mindful, meaningful, joyful</em>) dan berdiferensiasi sesuai kebutuhan tiap siswa.
+                                </p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                                <span class="text-amber-light font-serif font-bold text-sm">Misi 03</span>
+                                <p class="text-xs sm:text-[13px] text-slate-100 mt-1.5 leading-relaxed">
+                                    Menjunjung tinggi kode etik profesi guru serta aktif berkolaborasi dengan kepala sekolah, rekan sejawat, dan orang tua.
+                                </p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                                <span class="text-amber-light font-serif font-bold text-sm">Misi 04</span>
+                                <p class="text-xs sm:text-[13px] text-slate-100 mt-1.5 leading-relaxed">
+                                    Terus mengembangkan kompetensi abad 21 dan literasi digital secara etis menuju sertifikasi Pendidikan Profesi Guru (PPG).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. REFLEKSI PERJALANAN BELAJAR (M1 s.d. M5) ==================== -->
+        <section id="refleksi" class="py-14 lg:py-20 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-teal dark:text-teal-light font-bold text-xs uppercase tracking-[0.18em]">Bagian 01 · Refleksi Akademik</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy dark:text-white mt-1.5">Refleksi Perjalanan Belajar</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                        Transformasi cara pandang saya terhadap hakikat manajemen pendidikan dan profesionalisme guru sekolah dasar selama satu semester perkuliahan.
+                    </p>
+                </div>
+
+                <!-- Perbandingan Sebelum vs Sesudah Kuliah -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                    <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold mb-4">
+                            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                            Sebelum Mengikuti Kuliah
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navy dark:text-white mb-2.5">Guru Sebatas Pengajar di Ruang Kelas</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Pada awal semester, saya memandang tugas guru SD secara terbatas hanya sebagai penyampai materi pelajaran di depan kelas dan pembuat nilai rapor. Sementara itu, urusan manajemen sekolah, administrasi kurikulum, sarana prasarana, budaya sekolah, hingga hubungan dengan masyarakat saya anggap sepenuhnya merupakan wilayah kerja kepala sekolah dan tenaga tata usaha.
+                        </p>
+                    </div>
+
+                    <div class="card-surface bg-teal/5 dark:bg-teal-light/5 rounded-3xl p-6 sm:p-7 border border-teal/25 dark:border-teal-light/25 shadow-sm">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal text-white text-xs font-bold mb-4">
+                            <span class="w-2 h-2 rounded-full bg-amber-light"></span>
+                            Sesudah Mengikuti Kuliah
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navy dark:text-white mb-2.5">Guru sebagai Manajer, Pembelajar & Penggerak Kultur</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                            Setelah mendalami materi M1 hingga M5, menelaah jurnal ilmiah, dan melakukan observasi lapangan di SD Negeri 2 Candi, saya menyadari bahwa guru SD adalah bagian integral dari sistem manajemen pendidikan. Guru berperan aktif mengelola kurikulum, peserta didik, sarpras, humas, layanan inklusi dan bimbingan konseling, sekaligus menjadi teladan kode etik dan penggerak kultur sekolah yang positif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Interaktif: Intisari Perkembangan Pemahaman (M1 s.d. M5) — TANPA NOMOR URUT -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                        <h3 class="font-serif text-2xl font-bold text-navy dark:text-white">Intisari Perkembangan Pemahaman (M1 s.d. M5)</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 no-print">Klik tiap kartu materi untuk membuka ringkasan pemahaman</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- M1 -->
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left hover:bg-slate-50 dark:hover:bg-white/5 transition-colors" aria-expanded="true">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="px-3 py-1 rounded-lg bg-navy dark:bg-teal text-white text-xs font-extrabold tracking-wider shrink-0">M1</span>
+                                    <span class="font-bold text-navy dark:text-white text-sm sm:text-base">Kepemimpinan Pendidikan dan Kultur Sekolah</span>
+                                </div>
+                                <svg class="accordion-icon w-5 h-5 text-slate-400 transform rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                            <div class="accordion-content px-4 sm:px-5 pb-5 pt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                                Memahami bahwa mutu sekolah dasar lahir dari kepemimpinan kolaboratif kepala sekolah yang memberi teladan dan membuka ruang partisipasi warga sekolah. Kultur sekolah positif—seperti budaya menyapa, literasi pagi, disiplin, dan komunikasi terbuka—harus dibangun secara konsisten bersama guru untuk menciptakan iklim belajar yang aman dan suportif.
+                            </div>
+                        </div>
+
+                        <!-- M2 -->
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left hover:bg-slate-50 dark:hover:bg-white/5 transition-colors" aria-expanded="false">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="px-3 py-1 rounded-lg bg-teal text-white text-xs font-extrabold tracking-wider shrink-0">M2</span>
+                                    <span class="font-bold text-navy dark:text-white text-sm sm:text-base">Peran Guru dalam Manajemen Pendidikan</span>
+                                </div>
+                                <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                            <div class="accordion-content hidden px-4 sm:px-5 pb-5 pt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                                Memahami penerapan fungsi manajemen (POAC) serta peran strategis guru SD dalam enam bidang garapan: manajemen kurikulum, peserta didik, pembelajaran, sarana prasarana (sarpras), hubungan masyarakat (humas), layanan khusus (perpustakaan, UKS, bimbingan), hingga pelaksanaan tugas tambahan guru secara profesional dan terukur.
+                            </div>
+                        </div>
+
+                        <!-- M3 -->
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left hover:bg-slate-50 dark:hover:bg-white/5 transition-colors" aria-expanded="false">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="px-3 py-1 rounded-lg bg-navy dark:bg-teal text-white text-xs font-extrabold tracking-wider shrink-0">M3</span>
+                                    <span class="font-bold text-navy dark:text-white text-sm sm:text-base">Manajemen Satuan Pendidikan dalam Implementasi Kurikulum</span>
+                                </div>
+                                <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                            <div class="accordion-content hidden px-4 sm:px-5 pb-5 pt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                                Mendalami tata kelola implementasi kurikulum yang holistik di satuan pendidikan dasar, mencakup program kokurikuler <em>7 Kebiasaan Anak Hebat</em>, penyelenggaraan Pendidikan Inklusi dan penyusunan Program Pembelajaran Individual (PPI), layanan Bimbingan Konseling (BK) di SD, serta integrasi Pendidikan Perubahan Iklim untuk membentuk kepedulian ekologis sejak dini.
+                            </div>
+                        </div>
+
+                        <!-- M4 (Bagian 1) -->
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left hover:bg-slate-50 dark:hover:bg-white/5 transition-colors" aria-expanded="false">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="px-3 py-1 rounded-lg bg-teal text-white text-xs font-extrabold tracking-wider shrink-0">M4</span>
+                                    <span class="font-bold text-navy dark:text-white text-sm sm:text-base">Implementasi Pendidikan Nilai dan Pembelajaran Mendalam</span>
+                                </div>
+                                <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                            <div class="accordion-content hidden px-4 sm:px-5 pb-5 pt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                                Mengkaji integrasi pendidikan karakter pada ranah <em>moral knowing, moral feeling,</em> dan <em>moral action</em>; penerapan Pembelajaran Mendalam (<em>Deep Learning</em>) berbasis prinsip berkesadaran (<em>mindful</em>), bermakna (<em>meaningful</em>), dan menggembirakan (<em>joyful</em>); serta Pembelajaran Berdiferensiasi pada aspek konten, proses, produk, dan lingkungan belajar.
+                            </div>
+                        </div>
+
+                        <!-- M4 (Bagian 2) -->
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left hover:bg-slate-50 dark:hover:bg-white/5 transition-colors" aria-expanded="false">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="px-3 py-1 rounded-lg bg-navy dark:bg-teal text-white text-xs font-extrabold tracking-wider shrink-0">M4</span>
+                                    <span class="font-bold text-navy dark:text-white text-sm sm:text-base">Hakikat Profesi dan Kompetensi Guru</span>
+                                </div>
+                                <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                            <div class="accordion-content hidden px-4 sm:px-5 pb-5 pt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                                Memahami konsep profesi keguruan sebagai panggilan profesional yang menuntut keahlian khusus, ketaatan pada kode etik guru, penguasaan tujuh peran guru (pendidik, pengajar, pembimbing, pengarah, pelatih, penilai, dan evaluator), serta penguatan empat pilar kompetensi guru: pedagogik, profesional, kepribadian, dan sosial.
+                            </div>
+                        </div>
+
+                        <!-- M5 -->
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left hover:bg-slate-50 dark:hover:bg-white/5 transition-colors" aria-expanded="false">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="px-3 py-1 rounded-lg bg-amber text-white text-xs font-extrabold tracking-wider shrink-0">M5</span>
+                                    <span class="font-bold text-navy dark:text-white text-sm sm:text-base">Kinerja dan Pengembangan Profesionalitas Guru</span>
+                                </div>
+                                <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                            <div class="accordion-content hidden px-4 sm:px-5 pb-5 pt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                                Memahami indikator kinerja guru dalam merencanakan, melaksanakan, dan mengevaluasi pembelajaran, pentingnya etos kerja yang tangguh, keterampilan dan tantangan guru abad 21, pengembangan kualitas akademik maupun nonakademik secara berkelanjutan, serta jalur Pendidikan Profesi Guru (PPG) sebagai standar profesionalitas pendidik.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. DOKUMENTASI KARYA TERBAIK (3 KARYA + FILTER + MODAL) ==================== -->
+        <section id="karya" class="py-14 lg:py-20 bg-slate-100/60 dark:bg-navy-surface/30 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+                    <div class="max-w-2xl">
+                        <span class="text-teal dark:text-teal-light font-bold text-xs uppercase tracking-[0.18em]">Bagian 02 · Bukti Ketercapaian CPMK</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy dark:text-white mt-1.5">Dokumentasi Karya Terbaik</h2>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+                            Tiga karya terpilih selama Semester III yang dilengkapi pratinjau detail, pemetaan CPMK, dan tautan akses publik Google Drive.
+                        </p>
+                    </div>
+
+                    <!-- Filter CPMK -->
+                    <div class="flex flex-wrap gap-2 no-print">
+                        <button class="work-filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-navy dark:bg-teal text-white shadow-sm transition-all" data-filter="all">Semua Karya (3)</button>
+                        <button class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-navy-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-teal-light transition-all" data-filter="cpmk1">CPMK-1</button>
+                        <button class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-navy-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-teal-light transition-all" data-filter="cpmk2">CPMK-2</button>
+                    </div>
+                </div>
+
+                <!-- Grid 3 Kartu Karya -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- KARYA 1 -->
+                    <article class="work-card card-surface bg-white dark:bg-navy-surface rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col overflow-hidden" data-cpmk="cpmk1 cpmk2">
+                        <div class="bg-gradient-to-br from-navy to-navy-light p-6 text-white min-h-[164px] flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-bold">Peta Konsep Visual</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber text-white text-[11px] font-bold">CPMK-1 & 2</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg leading-snug mt-4">
+                                Kumpulan Mindmap Materi Kuliah (M2–M5)
+                            </h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                            <div class="space-y-3">
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Rangkaian peta konsep visual terstruktur yang memetakan peran guru dalam manajemen sekolah (M2), implementasi kurikulum termasuk 7 Kebiasaan Anak Hebat, inklusi, BK, dan perubahan iklim (M3), pendidikan nilai, pembelajaran mendalam & berdiferensiasi, hakikat profesi guru (M4), hingga kinerja, keterampilan abad 21, dan PPG (M5).
+                                </p>
+                                <div class="bg-slate-50 dark:bg-navy-dark/60 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800">
+                                    <p class="text-[11px] font-bold text-teal dark:text-teal-light uppercase tracking-wider">Kaitan CPMK</p>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                        CPMK-1 (mensintesis konsep manajemen & profesi pendidikan) & CPMK-2 (mengemas ide konseptual secara visual dan komunikatif).
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 no-print">
+                                <button onclick="openWorkModal('karya1')" class="text-xs font-bold text-navy dark:text-teal-light hover:underline">
+                                    Lihat Detail →
+                                </button>
+                                <a href="https://drive.google.com/drive/folders/19uqzkJglXUvL4fMO4qbVaspLyKm3bZep" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal hover:bg-teal-dark text-white text-xs font-semibold transition-colors shadow-sm">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                    Buka di Google Drive
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- KARYA 2 -->
+                    <article class="work-card card-surface bg-white dark:bg-navy-surface rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col overflow-hidden" data-cpmk="cpmk1">
+                        <div class="bg-gradient-to-br from-teal-dark to-teal p-6 text-white min-h-[164px] flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-bold">Kajian Kritis Jurnal</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber text-white text-[11px] font-bold">CPMK-1</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg leading-snug mt-4">
+                                Reviu Artikel Ilmiah – Peran Kepemimpinan Kepala Sekolah
+                            </h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                            <div class="space-y-3">
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Analisis kritis terhadap artikel jurnal Rio Irvansyah & Wiwik Wijayanti (<em>JDMP</em>, Vol. 10 No. 1, 2025, hlm. 29–38) tentang studi kasus kepemimpinan di SD Muhammadiyah Jogokariyan. Mengulas 7 peran multifungsi kepala sekolah (Mulyasa) dalam mengatasi <em>learning loss</em>, kesenjangan digital guru senior, dan keterbatasan ruang kelas.
+                                </p>
+                                <div class="bg-slate-50 dark:bg-navy-dark/60 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800">
+                                    <p class="text-[11px] font-bold text-teal dark:text-teal-light uppercase tracking-wider">Kaitan CPMK</p>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                        CPMK-1 (menganalisis secara kritis teori kepemimpinan pendidikan dan praktik peningkatan mutu berbasis riset empiris di SD).
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 no-print">
+                                <button onclick="openWorkModal('karya2')" class="text-xs font-bold text-navy dark:text-teal-light hover:underline">
+                                    Lihat Detail →
+                                </button>
+                                <a href="https://drive.google.com/drive/folders/1Km2oQw8zcElI9FTxY88CUTuGVqkH49-G" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal hover:bg-teal-dark text-white text-xs font-semibold transition-colors shadow-sm">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                    Buka di Google Drive
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- KARYA 3 -->
+                    <article class="work-card card-surface bg-white dark:bg-navy-surface rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col overflow-hidden" data-cpmk="cpmk1 cpmk2">
+                        <div class="bg-gradient-to-br from-navy-dark via-navy to-teal-dark p-6 text-white min-h-[164px] flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-bold">Studi Kasus Lapangan</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber text-white text-[11px] font-bold">CPMK-1 & 2</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg leading-snug mt-4">
+                                Laporan Studi Lapangan (CBL / UTS) – SD Negeri 2 Candi
+                            </h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                            <div class="space-y-3">
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Laporan observasi langsung di SD Negeri 2 Candi (Kec. Pringkuku, Kab. Pacitan; 8 guru, 1 tendik, 49 siswa) yang mengkaji implementasi pembiasaan, budaya sekolah, kegiatan keagamaan, literasi, olahraga, ekstrakurikuler, serta penguatan karakter berbasis Gerakan 7 Kebiasaan Anak Indonesia Hebat lengkap dengan rekomendasi solutif.
+                                </p>
+                                <div class="bg-slate-50 dark:bg-navy-dark/60 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800">
+                                    <p class="text-[11px] font-bold text-teal dark:text-teal-light uppercase tracking-wider">Kaitan CPMK</p>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                        CPMK-1 (menganalisis fenomena nyata kultur sekolah berbasis regulasi & teori) & CPMK-2 (merumuskan solusi aplikatif mutu pendidikan dasar).
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 no-print">
+                                <button onclick="openWorkModal('karya3')" class="text-xs font-bold text-navy dark:text-teal-light hover:underline">
+                                    Lihat Detail →
+                                </button>
+                                <a href="https://drive.google.com/drive/folders/1sl70T5ubuQqoMHADHqfry4Q2rDhZjifx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal hover:bg-teal-dark text-white text-xs font-semibold transition-colors shadow-sm">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                    Buka di Google Drive
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ANALISIS DIRI 4 KOMPETENSI GURU (RADAR CHART + KARTU EVALUASI) ==================== -->
+        <section id="kompetensi" class="py-14 lg:py-20 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-teal dark:text-teal-light font-bold text-xs uppercase tracking-[0.18em]">Bagian 03 · Evaluasi Diri Profesional</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy dark:text-white mt-1.5">Analisis Diri 4 Kompetensi Guru</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+                        Pemetaan jujur mengenai tingkat kesiapan, kekuatan utama, bukti nyata dari karya kuliah, serta fokus peningkatan pada empat pilar kompetensi guru (UU No. 14 Tahun 2005).
+                    </p>
+                </div>
+
+                <!-- Visualisasi Radar Chart + Ringkasan Progress Bar -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-center">
+                    <!-- SVG Radar Chart (5 Kolom) -->
+                    <div class="lg:col-span-5 card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col items-center">
+                        <h3 class="font-serif font-bold text-base text-navy dark:text-white mb-2">Peta Kesiapan 4 Kompetensi</h3>
+                        <svg viewBox="0 0 320 290" class="w-full max-w-[300px] h-auto" role="img" aria-label="Radar Chart 4 Kompetensi Guru: Pedagogik 82%, Profesional 80%, Kepribadian 88%, Sosial 85%">
+                            <!-- Concentric Diamonds (25%, 50%, 75%, 100%) -->
+                            <g fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-width="1">
+                                <polygon points="160,120 185,145 160,170 135,145" />
+                                <polygon points="160,95 210,145 160,195 110,145" />
+                                <polygon points="160,70 235,145 160,220 85,145" />
+                                <polygon points="160,45 260,145 160,245 60,145" stroke-dasharray="4 3" />
+                            </g>
+                            <!-- Axes -->
+                            <g stroke="currentColor" class="text-slate-300 dark:text-slate-600" stroke-width="1">
+                                <line x1="160" y1="45" x2="160" y2="245" />
+                                <line x1="60" y1="145" x2="260" y2="145" />
+                            </g>
+                            <!-- Data Polygon: Top=Pedagogik 82% (160, 63), Right=Profesional 80% (240, 145), Bottom=Kepribadian 88% (160, 233), Left=Sosial 85% (75, 145) -->
+                            <polygon points="160,63 240,145 160,233 75,145" fill="rgba(13, 148, 136, 0.22)" stroke="#0D9488" stroke-width="2.5" stroke-linejoin="round" />
+                            <!-- Data Points -->
+                            <circle cx="160" cy="63" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" />
+                            <circle cx="240" cy="145" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" />
+                            <circle cx="160" cy="233" r="4.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+                            <circle cx="75" cy="145" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" />
+
+                            <!-- Labels -->
+                            <text x="160" y="26" text-anchor="middle" class="fill-navy dark:fill-slate-100 text-[11px] font-bold">Pedagogik (82%)</text>
+                            <text x="266" y="142" text-anchor="start" class="fill-navy dark:fill-slate-100 text-[11px] font-bold">Profesional</text>
+                            <text x="266" y="156" text-anchor="start" class="fill-teal dark:fill-teal-light text-[10px] font-bold">(80%)</text>
+                            <text x="160" y="268" text-anchor="middle" class="fill-navy dark:fill-slate-100 text-[11px] font-bold">Kepribadian (88%)</text>
+                            <text x="54" y="142" text-anchor="end" class="fill-navy dark:fill-slate-100 text-[11px] font-bold">Sosial</text>
+                            <text x="54" y="156" text-anchor="end" class="fill-teal dark:fill-teal-light text-[10px] font-bold">(85%)</text>
+                        </svg>
+                    </div>
+
+                    <!-- Progress Bars Interaktif (7 Kolom) -->
+                    <div class="lg:col-span-7 card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-navy dark:text-white">Indikator Kesiapan Kompetensi Saat Ini</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Berdasarkan refleksi capaian belajar Semester III dan bukti karya lapangan.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                                    <span class="text-navy dark:text-slate-100">Kompetensi Pedagogik</span>
+                                    <span class="text-teal dark:text-teal-light">82%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-navy-dark rounded-full overflow-hidden">
+                                    <div class="progress-fill h-full bg-gradient-to-r from-navy to-teal rounded-full" style="--target-width: 82%" data-width="82%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                                    <span class="text-navy dark:text-slate-100">Kompetensi Profesional</span>
+                                    <span class="text-teal dark:text-teal-light">80%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-navy-dark rounded-full overflow-hidden">
+                                    <div class="progress-fill h-full bg-gradient-to-r from-navy to-teal rounded-full" style="--target-width: 80%" data-width="80%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                                    <span class="text-navy dark:text-slate-100">Kompetensi Kepribadian</span>
+                                    <span class="text-amber dark:text-amber-light">88%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-navy-dark rounded-full overflow-hidden">
+                                    <div class="progress-fill h-full bg-gradient-to-r from-amber-dark to-amber-light rounded-full" style="--target-width: 88%" data-width="88%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                                    <span class="text-navy dark:text-slate-100">Kompetensi Sosial</span>
+                                    <span class="text-teal dark:text-teal-light">85%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-navy-dark rounded-full overflow-hidden">
+                                    <div class="progress-fill h-full bg-gradient-to-r from-teal-dark to-teal-light rounded-full" style="--target-width: 85%" data-width="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Kartu Evaluasi Diri Mendalam -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pedagogik -->
+                    <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+                            <h3 class="font-serif font-bold text-xl text-navy dark:text-white">Kompetensi Pedagogik</h3>
+                            <span class="px-3 py-1 rounded-full bg-teal/10 dark:bg-teal-light/15 text-teal dark:text-teal-light text-xs font-extrabold">82%</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-teal dark:text-teal-light">Kekuatan Saat Ini</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">Memahami konsep pembelajaran mendalam, pembelajaran berdiferensiasi, layanan inklusi, serta penyusunan perangkat ajar yang terstruktur.</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-navy dark:text-slate-200">Bukti Nyata</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">Kumpulan Mindmap M3–M4 serta analisis pembiasaan dan pendidikan karakter siswa di SD Negeri 2 Candi.</p>
+                            </div>
+                            <div class="bg-amber/5 dark:bg-amber-light/10 p-3.5 rounded-2xl border border-amber/20">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-dark dark:text-amber-light">Fokus Peningkatan</p>
+                                <p class="text-slate-700 dark:text-slate-200 mt-0.5 text-xs sm:text-sm leading-relaxed">Memperbanyak praktik langsung asesmen diagnostik dan manajemen kelas nyata saat menghadapi keberagaman karakter siswa SD.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profesional -->
+                    <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+                            <h3 class="font-serif font-bold text-xl text-navy dark:text-white">Kompetensi Profesional</h3>
+                            <span class="px-3 py-1 rounded-full bg-teal/10 dark:bg-teal-light/15 text-teal dark:text-teal-light text-xs font-extrabold">80%</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-teal dark:text-teal-light">Kekuatan Saat Ini</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">Kemampuan mensintesis teori manajemen pendidikan, regulasi pendidikan terbaru, dan kajian artikel ilmiah secara sistematis.</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-navy dark:text-slate-200">Bukti Nyata</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">Reviu Artikel Jurnal JDMP (2025) tentang kepemimpinan kepala sekolah dan Kumpulan Mindmap M2–M5.</p>
+                            </div>
+                            <div class="bg-amber/5 dark:bg-amber-light/10 p-3.5 rounded-2xl border border-amber/20">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-dark dark:text-amber-light">Fokus Peningkatan</p>
+                                <p class="text-slate-700 dark:text-slate-200 mt-0.5 text-xs sm:text-sm leading-relaxed">Pendalaman literasi riset pendidikan dasar dan penguasaan integrasi teknologi pembelajaran mutakhir.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kepribadian -->
+                    <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+                            <h3 class="font-serif font-bold text-xl text-navy dark:text-white">Kompetensi Kepribadian</h3>
+                            <span class="px-3 py-1 rounded-full bg-amber/10 dark:bg-amber-light/15 text-amber-dark dark:text-amber-light text-xs font-extrabold">88%</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-teal dark:text-teal-light">Kekuatan Saat Ini</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">Komitmen pada etos kerja, ketekunan akademik, kejujuran ilmiah, serta penghayatan kode etik guru sekolah dasar.</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-navy dark:text-slate-200">Bukti Nyata</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">Penyusunan karya orisinal secara mandiri dan refleksi kritis atas studi kasus etika profesi pada materi M4–M5.</p>
+                            </div>
+                            <div class="bg-amber/5 dark:bg-amber-light/10 p-3.5 rounded-2xl border border-amber/20">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-dark dark:text-amber-light">Fokus Peningkatan</p>
+                                <p class="text-slate-700 dark:text-slate-200 mt-0.5 text-xs sm:text-sm leading-relaxed">Pengelolaan stres dan kecerdasan emosional ketika menghadapi dilema beban administratif serta konflik kerja di masa depan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sosial -->
+                    <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+                            <h3 class="font-serif font-bold text-xl text-navy dark:text-white">Kompetensi Sosial</h3>
+                            <span class="px-3 py-1 rounded-full bg-teal/10 dark:bg-teal-light/15 text-teal dark:text-teal-light text-xs font-extrabold">85%</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-teal dark:text-teal-light">Kekuatan Saat Ini</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">Komunikasi santun, kolaborasi aktif dalam diskusi kelompok, serta etika interaksi yang baik dengan pihak sekolah mitra.</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-navy dark:text-slate-200">Bukti Nyata</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">Observasi lapangan dan koordinasi langsung bersama pihak SD Negeri 2 Candi serta diskusi kelompok kelas 3/D.</p>
+                            </div>
+                            <div class="bg-amber/5 dark:bg-amber-light/10 p-3.5 rounded-2xl border border-amber/20">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-dark dark:text-amber-light">Fokus Peningkatan</p>
+                                <p class="text-slate-700 dark:text-slate-200 mt-0.5 text-xs sm:text-sm leading-relaxed">Mengasah keterampilan komunikasi strategis dengan orang tua/wali murid serta memperluas jejaring komunitas sekolah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. RENCANA PENGEMBANGAN PROFESIONAL (VERTICAL TIMELINE 4 TAHAP) ==================== -->
+        <section id="roadmap" class="py-14 lg:py-20 bg-slate-100/60 dark:bg-navy-surface/30 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-teal dark:text-teal-light font-bold text-xs uppercase tracking-[0.18em]">Bagian 04 · Peta Jalan Karier</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy dark:text-white mt-1.5">Rencana Pengembangan Profesional</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
+                        Empat tahap strategis yang terukur untuk menumbuhkan kapasitas diri dari bangku kuliah PGSD hingga menjadi guru profesional abad 21.
+                    </p>
+                </div>
+
+                <!-- Vertical Timeline -->
+                <div class="relative pl-8 sm:pl-10 space-y-8 before:content-[''] before:absolute before:left-[15px] sm:before:left-[19px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-teal before:via-navy before:to-amber dark:before:from-teal-light dark:before:via-slate-600 dark:before:to-amber-light">
+                    
+                    <!-- Tahap 1 -->
+                    <div class="relative">
+                        <div class="absolute -left-8 sm:-left-10 top-5 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal text-white font-serif font-bold text-sm flex items-center justify-center shadow-md ring-4 ring-slate-100 dark:ring-navy-dark">
+                            01
+                        </div>
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-teal/10 dark:bg-teal-light/15 text-teal dark:text-teal-light text-xs font-bold">Tahap 1 · Semester IV–VI</span>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2027–2028</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy dark:text-white">Penguatan Fondasi Akademik & Praktik Lapangan</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                Memperdalam perencanaan pembelajaran Kurikulum Merdeka, mengikuti observasi dan Pengenalan Lapangan Persekolahan (PLP) di sekolah dasar, serta merancang media ajar digital yang interaktif dan ramah anak.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tahap 2 -->
+                    <div class="relative">
+                        <div class="absolute -left-8 sm:-left-10 top-5 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-navy dark:bg-sky-600 text-white font-serif font-bold text-sm flex items-center justify-center shadow-md ring-4 ring-slate-100 dark:ring-navy-dark">
+                            02
+                        </div>
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-navy/10 dark:bg-sky-500/15 text-navy dark:text-sky-300 text-xs font-bold">Tahap 2 · Semester VII–VIII</span>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2028–2029</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy dark:text-white">Riset Skripsi Pendidikan Dasar Bermutu & Portofolio Lulusan</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                Melaksanakan penelitian skripsi bertema pembelajaran mendalam, literasi, atau penguatan karakter di SD, mempublikasikan artikel ilmiah, serta memutakhirkan portofolio profesional sebagai bekal kelulusan S1 PGSD.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tahap 3 -->
+                    <div class="relative">
+                        <div class="absolute -left-8 sm:-left-10 top-5 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-amber text-white font-serif font-bold text-sm flex items-center justify-center shadow-md ring-4 ring-slate-100 dark:ring-navy-dark">
+                            03
+                        </div>
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 sm:p-7 border-2 border-amber/40 dark:border-amber-light/40 shadow-sm">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-amber text-white text-xs font-bold">Tahap 3 · Pasca S1 (Target Utama)</span>
+                                <span class="text-xs font-semibold text-amber-dark dark:text-amber-light">2029–2030</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy dark:text-white">Pendidikan Profesi Guru (PPG) & Sertifikasi Pendidik</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                Mempersiapkan seleksi administrasi, tes substantif, dan wawancara, serta menuntaskan program <strong>PPG Prajabatan / Calon Guru</strong> untuk memperoleh sertifikat pendidik profesional sebagai legitimasi kompetensi guru SD.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tahap 4 -->
+                    <div class="relative">
+                        <div class="absolute -left-8 sm:-left-10 top-5 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-dark text-white font-serif font-bold text-sm flex items-center justify-center shadow-md ring-4 ring-slate-100 dark:ring-navy-dark">
+                            04
+                        </div>
+                        <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-teal/10 dark:bg-teal-light/15 text-teal dark:text-teal-light text-xs font-bold">Tahap 4 · Karier Guru Abad 21</span>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2030+ (Berkelanjutan)</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy dark:text-white">Guru Pembelajar Sepanjang Hayat & Penggerak Mutu</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                Aktif berkolaborasi di Kelompok Kerja Guru (KKG), memanfaatkan teknologi dan AI secara etis dalam pembelajaran, menerapkan pembelajaran berdiferensiasi dan inklusif, serta berkontribusi membangun kultur sekolah positif.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. DAFTAR PUSTAKA (APA) & PERNYATAAN ORISINALITAS ==================== -->
+        <section id="pustaka" class="py-14 lg:py-20 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 reveal">
+                
+                <!-- Daftar Pustaka -->
+                <div>
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                        <div>
+                            <span class="text-teal dark:text-teal-light font-bold text-xs uppercase tracking-[0.18em]">Bagian 05 · Referensi Akademik</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy dark:text-white mt-1.5">Daftar Pustaka</h2>
+                        </div>
+                        <!-- Filter Kategori Pustaka -->
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button class="bib-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy dark:bg-teal text-white transition-all" data-bib="all">Semua (15)</button>
+                            <button class="bib-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-navy-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy transition-all" data-bib="buku">Buku Kontrak Belajar</button>
+                            <button class="bib-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-navy-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy transition-all" data-bib="jurnal">Artikel Jurnal</button>
+                            <button class="bib-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-navy-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy transition-all" data-bib="regulasi">Regulasi Pendidikan</button>
+                        </div>
+                    </div>
+
+                    <div class="card-surface bg-white dark:bg-navy-surface rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm text-sm text-slate-700 dark:text-slate-300 space-y-3 leading-relaxed">
+                        <!-- Buku Pustaka Kontrak Belajar (7) -->
+                        <p class="bib-item pl-6 -indent-6" data-type="buku">Aliyyah, R. R., dkk. (2019). <em>Manajemen Pendidikan</em>. Jakarta: Penerbit Akademik.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="buku">Ananda, R. (2018). <em>Profesi Pendidikan dan Tenaga Kependidikan</em>. Medan: Lembaga Peduli Pengembangan Pendidikan Indonesia (LPPPI).</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="buku">Karuru, P., & Tangkeallo, D. I. (2017). <em>Profesi Kependidikan</em>. Makassar: Penerbit Pendidikan.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="buku">Nurjan, S. (2015). <em>Profesi Keguruan: Konsep dan Aplikasi</em>. Yogyakarta: Samudra Biru.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="buku">Sewang, A. (2015). <em>Manajemen Pendidikan</em>. Malang: Wineka Media.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="buku">Sherly, dkk. (2020). <em>Manajemen Pendidikan: Tinjauan Teori dan Praktis</em>. Bandung: Widina Bhakti Persada.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="buku">Simanjuntak, E. (2020). <em>Profesi Kependidikan</em>. Medan: Yayasan Kita Menulis.</p>
+
+                        <!-- Artikel Jurnal Ilmiah (3) -->
+                        <p class="bib-item pl-6 -indent-6" data-type="jurnal">Farahdiba, E. F., & Tirtoni, F. (2026). Implementasi budaya sekolah dan penguatan pendidikan karakter di sekolah dasar. <em>Jurnal Pendidikan Dasar Indonesia</em>.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="jurnal">Irvansyah, R., & Wijayanti, W. (2025). Peran kepemimpinan kepala sekolah dalam meningkatkan kualitas pendidikan. <em>Jurnal Dinamika Manajemen Pendidikan (JDMP)</em>, 10(1), 29–38.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="jurnal">Kalpika, dkk. (2026). Pembelajaran mendalam dan berdiferensiasi dalam meningkatkan mutu pendidikan dasar. <em>Jurnal Inovasi Pendidikan Dasar</em>.</p>
+
+                        <!-- Regulasi Pendidikan (5) -->
+                        <p class="bib-item pl-6 -indent-6" data-type="regulasi">Kementerian Pendidikan dan Kebudayaan. (2015). <em>Peraturan Menteri Pendidikan dan Kebudayaan Republik Indonesia Nomor 23 Tahun 2015 tentang Penumbuhan Budi Pekerti</em>. Jakarta: Kemendikbud.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="regulasi">Kementerian Pendidikan Dasar dan Menengah, Kementerian Dalam Negeri, & Kementerian Agama. (2025). <em>Surat Edaran Bersama Nomor 1 Tahun 2025, Nomor 800.2.1/225/SJ, dan Nomor 1 Tahun 2025 tentang Penguatan Pendidikan Karakter melalui Pembiasaan di Satuan Pendidikan</em>. Jakarta.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="regulasi">Republik Indonesia. (2003). <em>Undang-Undang Republik Indonesia Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional</em>. Lembaran Negara RI Tahun 2003 Nomor 78.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="regulasi">Republik Indonesia. (2005). <em>Undang-Undang Republik Indonesia Nomor 14 Tahun 2005 tentang Guru dan Dosen</em>. Lembaran Negara RI Tahun 2005 Nomor 157.</p>
+                        <p class="bib-item pl-6 -indent-6" data-type="regulasi">Republik Indonesia. (2017). <em>Peraturan Presiden Republik Indonesia Nomor 87 Tahun 2017 tentang Penguatan Pendidikan Karakter</em>. Lembaran Negara RI Tahun 2017 Nomor 195.</p>
+                    </div>
+                </div>
+
+                <!-- Pernyataan Orisinalitas & Transparansi AI -->
+                <div class="card-surface bg-navy/5 dark:bg-navy-surface rounded-3xl p-6 sm:p-8 border-l-4 border-navy dark:border-teal-light shadow-sm">
+                    <h3 class="font-serif font-bold text-xl text-navy dark:text-white mb-3">Pernyataan Orisinalitas & Transparansi Penggunaan AI</h3>
+                    <div class="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p>
+                            Saya yang bertanda tangan di bawah ini, <strong>Ananda Andromeda Jaya</strong> (NIM: <strong>2586206111</strong>, Kelas: <strong>3/D</strong>, Program Studi Pendidikan Guru Sekolah Dasar, STKIP PGRI Pacitan), menyatakan dengan jujur bahwa seluruh substansi refleksi perjalanan belajar (M1–M5), analisis diri empat kompetensi guru, rencana pengembangan profesional, serta tiga karya utama (Kumpulan Mindmap M2–M5, Reviu Artikel Ilmiah JDMP 2025, dan Laporan Studi Lapangan CBL di SD Negeri 2 Candi) adalah hasil pemikiran dan pengerjaan orisinal saya sendiri.
+                        </p>
+                        <p>
+                            Sesuai ketentuan panduan Tugas Akhir (UAS) Mata Kuliah Manajemen dan Profesi Pendidikan, saya mencantumkan secara transparan bahwa bantuan kecerdasan buatan (AI) digunakan semata-mata untuk menyunting tata letak visual dan menyusun kode HTML/CSS/JS halaman portofolio ini, bukan untuk menggantikan pemikiran, analisis, maupun pertanggungjawaban akademik saya.
+                        </p>
+                    </div>
+
+                    <!-- Blok Tanda Tangan Akademik -->
+                    <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs sm:text-sm">
+                        <div class="text-slate-500 dark:text-slate-400">
+                            <p>Mata Kuliah: Manajemen dan Profesi Pendidikan (MKK702)</p>
+                            <p>Dosen Pengampu: Dr. Urip Tisngati, M.Pd.</p>
+                        </div>
+                        <div class="sm:text-right">
+                            <p class="text-slate-600 dark:text-slate-300">Pacitan, Januari 2027</p>
+                            <p class="font-serif font-bold text-base text-navy dark:text-white mt-4">Ananda Andromeda Jaya</p>
+                            <p class="text-xs font-semibold text-teal dark:text-teal-light">NIM. 2586206111</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-dark text-slate-300 py-10 border-t border-slate-800 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <p class="font-serif font-bold text-white text-lg">Portofolio Digital Profesi Calon Guru SD</p>
+                <p class="text-xs text-slate-400 mt-1">Tugas Akhir (UAS Pilihan 4) · Manajemen dan Profesi Pendidikan (MKK702)</p>
+                <p class="text-xs text-slate-400">Program Studi PGSD · STKIP PGRI Pacitan · Semester Ganjil 2026/2027</p>
+            </div>
+            <div class="text-xs text-slate-400">
+                <p>Dosen Pengampu: <span class="text-white font-semibold">Dr. Urip Tisngati, M.Pd.</span></p>
+                <p class="mt-1">© 2026–2027 Ananda Andromeda Jaya (NIM 2586206111 · Kelas 3/D). Berkarya, Berbagi, Berdampak.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button id="back-to-top" aria-label="Kembali ke Atas" class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-navy dark:bg-teal text-white shadow-lg opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:scale-110 no-print">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+    </button>
+
+    <!-- ==================== MODAL PRATINJAU DETAIL KARYA ==================== -->
+    <div id="work-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white dark:bg-navy-surface rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden modal-enter max-h-[90vh] flex flex-col">
+            <div class="bg-navy text-white px-6 py-5 flex items-start justify-between gap-4 shrink-0">
+                <div>
+                    <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider text-amber-light">Kategori Karya</span>
+                    <h3 id="modal-title" class="font-serif font-bold text-lg sm:text-xl mt-1 leading-snug">Judul Karya</h3>
+                </div>
+                <button onclick="closeWorkModal()" aria-label="Tutup Modal" class="p-1.5 rounded-xl hover:bg-white/10 text-white transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed overflow-y-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50 dark:bg-navy-dark/70 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <span>Penyusun: <strong class="text-navy dark:text-white">Ananda Andromeda Jaya (2586206111 · 3/D)</strong></span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-teal/15 text-teal dark:text-teal-light font-bold">Publik · Google Drive</span>
+                </div>
+                <div id="modal-content" class="space-y-3"></div>
+                <div class="bg-teal/5 dark:bg-teal-light/10 border border-teal/20 rounded-2xl p-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-teal dark:text-teal-light mb-1">Kaitan dengan CPMK</h4>
+                    <p id="modal-cpmk" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200"></p>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 dark:bg-navy-dark/50 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal hover:bg-teal-dark text-white text-xs font-semibold shadow-sm transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                    Buka Folder di Google Drive
+                </a>
+                <button onclick="closeWorkModal()" class="px-4 py-2.5 rounded-xl bg-navy dark:bg-slate-700 hover:bg-navy-light text-white text-xs font-semibold transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // 1. Dark / Light Mode Toggle dengan localStorage
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+        });
+
+        // 2. Mobile Menu Drawer
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const burgerOpen = document.getElementById('burger-open');
+        const burgerClose = document.getElementById('burger-close');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('hidden');
+            burgerOpen.classList.toggle('hidden');
+            burgerClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.add('hidden');
+                burgerOpen.classList.remove('hidden');
+                burgerClose.classList.add('hidden');
+            });
+        });
+
+        // 3. Scroll Progress Bar, Active Nav Highlight & Back to Top
+        const scrollProgress = document.getElementById('scroll-progress');
+        const backToTop = document.getElementById('back-to-top');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgress.style.width = scrollPercent + '%';
+
+            // Back to top visibility
+            if (scrollTop > 400) {
+                backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            } else {
+                backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }
+
+            // Active link highlight
+            let currentId = '';
+            sections.forEach(sec => {
+                if (scrollTop >= sec.offsetTop - 130) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+            });
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 4. Scroll Reveal & Progress Bar Animation via IntersectionObserver
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Trigger progress bar fills inside this section
+                    entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 5. Accordion Refleksi M1 s.d. M5
+        document.querySelectorAll('.accordion-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('.accordion-icon');
+                const expanded = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', !expanded);
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // 6. Filter Karya Terbaik (CPMK)
+        const workFilterBtns = document.querySelectorAll('.work-filter-btn');
+        const workCards = document.querySelectorAll('.work-card');
+
+        workFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                workFilterBtns.forEach(b => {
+                    b.classList.remove('bg-navy', 'dark:bg-teal', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'dark:bg-navy-surface', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                });
+                btn.classList.remove('bg-white', 'dark:bg-navy-surface', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('bg-navy', 'dark:bg-teal', 'text-white', 'shadow-sm');
+
+                const filter = btn.getAttribute('data-filter');
+                workCards.forEach(card => {
+                    const cpmk = card.getAttribute('data-cpmk');
+                    card.classList.toggle('hidden', filter !== 'all' && !cpmk.includes(filter));
+                });
+            });
+        });
+
+        // 7. Filter Daftar Pustaka
+        const bibFilterBtns = document.querySelectorAll('.bib-filter-btn');
+        const bibItems = document.querySelectorAll('.bib-item');
+
+        bibFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                bibFilterBtns.forEach(b => {
+                    b.classList.remove('bg-navy', 'dark:bg-teal', 'text-white');
+                    b.classList.add('bg-white', 'dark:bg-navy-surface', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                });
+                btn.classList.remove('bg-white', 'dark:bg-navy-surface', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('bg-navy', 'dark:bg-teal', 'text-white');
+
+                const type = btn.getAttribute('data-bib');
+                bibItems.forEach(item => {
+                    item.classList.toggle('hidden', type !== 'all' && item.getAttribute('data-type') !== type);
+                });
+            });
+        });
+
+        // 8. Modal Pratinjau Detail Karya
+        const workData = {
+            karya1: {
+                badge: 'Peta Konsep Visual · CPMK-1 & CPMK-2',
+                title: 'Kumpulan Mindmap Materi Kuliah (M2–M5)',
+                link: 'https://drive.google.com/drive/folders/19uqzkJglXUvL4fMO4qbVaspLyKm3bZep',
+                content: `
+                    <p>Dokumentasi ini memuat rangkaian <strong>peta konsep visual (mindmap)</strong> terstruktur yang disusun secara mandiri untuk memetakan materi inti perkuliahan:</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>[M2] Peran Guru dalam Manajemen Pendidikan:</strong> Manajemen kurikulum, peserta didik, pembelajaran, sarpras, humas, layanan khusus, dan tugas tambahan guru.</li>
+                        <li><strong>[M3] Manajemen Satuan Pendidikan dalam Implementasi Kurikulum:</strong> Kokurikuler 7 Kebiasaan Anak Hebat, Pendidikan Inklusi, PPI, Bimbingan Konseling di SD, dan Pendidikan Perubahan Iklim.</li>
+                        <li><strong>[M4] Pendidikan Nilai, Pembelajaran Mendalam & Hakikat Profesi Guru:</strong> Pendidikan karakter, <em>deep learning</em> (mindful-meaningful-joyful), pembelajaran berdiferensiasi, kode etik, 4 kompetensi guru, serta studi kasus dilema beban kerja.</li>
+                        <li><strong>[M5] Kinerja & Pengembangan Profesionalitas Guru:</strong> Indikator kinerja, etos kerja, keterampilan abad 21, dan jalur Pendidikan Profesi Guru (PPG).</li>
+                    </ul>
+                `,
+                cpmk: 'CPMK-1 (menganalisis & mensintesis konsep manajemen dan profesi pendidikan) serta CPMK-2 (mengemas dan menyebarluaskan ide konseptual secara visual dan komunikatif).'
+            },
+            karya2: {
+                badge: 'Kajian Kritis Jurnal · CPMK-1',
+                title: 'Reviu Artikel Ilmiah – Peran Kepemimpinan Kepala Sekolah',
+                link: 'https://drive.google.com/drive/folders/1Km2oQw8zcElI9FTxY88CUTuGVqkH49-G',
+                content: `
+                    <div class="bg-slate-50 dark:bg-navy-dark/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+                        <p><strong>Sumber Artikel:</strong> Rio Irvansyah & Wiwik Wijayanti (2025), <em>Jurnal Dinamika Manajemen Pendidikan (JDMP)</em>, Vol. 10 No. 1, hlm. 29–38.</p>
+                        <p><strong>Objek Kajian:</strong> Studi kasus kepemimpinan kepala sekolah di SD Muhammadiyah Jogokariyan.</p>
+                    </div>
+                    <p><strong>Poin Pembelajaran Utama:</strong> Mengulas penerapan <strong>7 peran multifungsi kepala sekolah</strong> menurut Mulyasa (pendidik, manajer, administrator, supervisor, pemimpin, inovator, dan motivator) dalam mengatasi tantangan nyata seperti <em>learning loss</em>, kesenjangan literasi digital guru senior, dan keterbatasan ruang kelas melalui inovasi kelas digital serta kolaborasi warga sekolah.</p>
+                `,
+                cpmk: 'CPMK-1 (menganalisis secara kritis teori kepemimpinan pendidikan dan praktik peningkatan mutu berbasis riset empiris di sekolah dasar).'
+            },
+            karya3: {
+                badge: 'Studi Kasus Lapangan · CPMK-1 & CPMK-2',
+                title: 'Laporan Studi Lapangan (CBL / UTS) – SD Negeri 2 Candi',
+                link: 'https://drive.google.com/drive/folders/1sl70T5ubuQqoMHADHqfry4Q2rDhZjifx',
+                content: `
+                    <div class="bg-slate-50 dark:bg-navy-dark/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+                        <p><strong>Lokasi Observasi:</strong> SD Negeri 2 Candi, Desa Candi, Kec. Pringkuku, Kab. Pacitan.</p>
+                        <p><strong>Profil Sekolah:</strong> Kepala Sekolah Nurul Hadi Mustafa, S.Pd., M.Pd. · 8 Guru · 1 Tendik · 49 Siswa.</p>
+                    </div>
+                    <p><strong>Poin Pembelajaran Utama:</strong> Mendokumentasikan praktik pembiasaan, budaya sekolah, kegiatan keagamaan, literasi, olahraga, ekstrakurikuler, serta penguatan karakter berbasis <strong>Gerakan 7 Kebiasaan Anak Indonesia Hebat</strong>. Dilengkapi analisis kendala lapangan berdasarkan regulasi pendidikan (UU No. 20/2003, Perpres No. 87/2017, Permendikbud No. 23/2015, SEB 3 Menteri 2025) dan rekomendasi solutif.</p>
+                `,
+                cpmk: 'CPMK-1 (menganalisis fenomena nyata kultur sekolah dan pendidikan karakter dengan pijakan regulasi & teori) serta CPMK-2 (merumuskan solusi aplikatif untuk peningkatan mutu pendidikan dasar).'
+            }
+        };
+
+        const workModal = document.getElementById('work-modal');
+        function openWorkModal(id) {
+            const item = workData[id];
+            if (!item) return;
+            document.getElementById('modal-badge').textContent = item.badge;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-content').innerHTML = item.content;
+            document.getElementById('modal-cpmk').textContent = item.cpmk;
+            document.getElementById('modal-link').href = item.link;
+            workModal.classList.remove('hidden');
+            workModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWorkModal() {
+            workModal.classList.add('hidden');
+            workModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        workModal.addEventListener('click', (e) => {
+            if (e.target === workModal) closeWorkModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !workModal.classList.contains('hidden')) {
+                closeWorkModal();
+            }
+        });
+    </script>
+</body>
+</html>
